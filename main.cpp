@@ -5,7 +5,7 @@
 
 using namespace std;
 
-int tentativasMaximas = 10;
+int tentativasMaximas = 5;
 
 int createPassword()
 {
@@ -65,8 +65,10 @@ int getDigitPow(int num, int i)
     return num / (int) pow(10, i);
 }
 
-void compare(int password, int guess)
+int compare(int password, int guess)
 {
+    int correct = 1;
+
     for (int i = 3; i >= 0; i--)
     {
         if (getDigitPow(password, i) == getDigitPow(guess, i))
@@ -75,6 +77,7 @@ void compare(int password, int guess)
         }
         else
         {
+            correct = 0;
             int found = 0;
 
             for (int j = 3; j >= 0; j--)
@@ -98,17 +101,37 @@ void compare(int password, int guess)
         }
     }
     cout << endl;
+    return correct;
 }
 
 int main()
 {
+    cout << "Jogo da advinhacao! Tente advinhar a senha!" << endl;
+    cout << "Você tem " << tentativasMaximas << " tentativas." << endl;
+
     int password = createPassword();
     cout << password << endl;
 
+    int wonGame = 0;
     for (int i = 0; i < tentativasMaximas; i++)
     {
         int guess = getGuess();
-        compare(password, guess);
+        int correct = compare(password, guess);
+        if (correct == 1)
+        {
+            wonGame = 1;
+            break;
+        }
     }
+
+    if (wonGame == 1)
+    {
+        cout << "Parabens, voce venceu!" << endl;
+    }
+    else
+    {
+        cout << "Você perdeu!" << endl;
+    }
+
     
 }
