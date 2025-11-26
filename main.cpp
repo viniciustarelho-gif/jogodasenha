@@ -7,89 +7,88 @@ using namespace std;
 
 int tentativasMaximas = 5;
 
-int createPassword()
+int criaSenha()
 {
     srand(time(0));
-    int password = 0;
+    int senha = 0;
     for (int i=0;i<4;i++)
     {
-        int digit = (rand()%6)+1;
-        password += digit * pow(10,i);
+        int digito = (rand()%6)+1;
+        senha += digito * pow(10,i);
     }
-    return password;
+    return senha;
 }
-int validateGuess(int guess)
+int validaChute(int chute)
 {
-    int fGuess = guess;
-    int length = 0;
+    int chuteValidado = chute;
+    int tamanho = 0;
     
-    while(guess % 10 != 0)
+    while(chute % 10 != 0)
     {
-        int digit = guess % 10;
-        length++;
-        if(digit < 1 || digit > 6)
+        int digito = chute % 10;
+        tamanho++;
+        if(digito < 1 || digito > 6)
         {
             return -1;
         }
-        guess/=10;
+        chute/=10;
     }
 
-    if (length != 4)
+    if (tamanho != 4)
     {
         return -1;
     }
 
-    return fGuess;
+    return chuteValidado;
 }
-int getGuess()
+int pegaChute()
 {
-    int guess;
-    cin >> guess;
+    int chute;
+    cin >> chute;
 
-    // ERROR HANDLING
+    // LIDA COM ERROS
 
-    while (cin.fail() || validateGuess(guess) == -1)
+    while (cin.fail() || validaChute(chute) == -1)
     {
         cout<<"ENTRADA INVALIDA, DEVEM SER 4 DIGITOS ENTRE 1 E 6\n";
         cin.clear();
         cin.ignore(256,'\n');
-        cin >> guess;
+        cin >> chute;
     }
 
-    return guess;
+    return chute;
 }
 
-int getDigitPow(int num, int i)
+int pegaDigito(int num, int i)
 {
     num = num % (int) pow(10, i + 1);
     return num / (int) pow(10, i);
 }
 
-int compare(int password, int guess)
+int compara(int senha, int chute)
 {
-    int correct = 1;
+    int correto = 1;
 
     for (int i = 3; i >= 0; i--)
     {
-        if (getDigitPow(password, i) == getDigitPow(guess, i))
+        if (pegaDigito(senha, i) == pegaDigito(chute, i))
         {
             cout << "o";
         }
         else
         {
-            correct = 0;
-            int found = 0;
+            correto = 0;
+            int encontrou = 0;
 
             for (int j = 3; j >= 0; j--)
             {
-                //cout << getDigitPow(password, j) << endl;
-                if(getDigitPow(password, j) == getDigitPow(guess, i))
+                if(pegaDigito(senha, j) == pegaDigito(chute, i))
                 {
-                    found = 1;
+                    encontrou = 1;
                 }
             }
 
-            if (found == 1)
+            if (encontrou == 1)
             {
                 cout << "x";
             }
@@ -101,7 +100,7 @@ int compare(int password, int guess)
         }
     }
     cout << endl;
-    return correct;
+    return correto;
 }
 
 int main()
@@ -109,22 +108,23 @@ int main()
     cout << "Jogo da advinhacao! Tente advinhar a senha!" << endl;
     cout << "Você tem " << tentativasMaximas << " tentativas." << endl;
 
-    int password = createPassword();
-    cout << password << endl;
+    int senha = criaSenha();
+    // mostra a senha para fins de teste
+    //cout << senha << endl;
 
-    int wonGame = 0;
+    int venceuJogo = 0;
     for (int i = 0; i < tentativasMaximas; i++)
     {
-        int guess = getGuess();
-        int correct = compare(password, guess);
-        if (correct == 1)
+        int chute = pegaChute();
+        int correto = compara(senha, chute);
+        if (correto == 1)
         {
-            wonGame = 1;
+            venceuJogo = 1;
             break;
         }
     }
 
-    if (wonGame == 1)
+    if (venceuJogo == 1)
     {
         cout << "Parabens, voce venceu!" << endl;
     }
